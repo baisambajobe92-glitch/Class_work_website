@@ -1,0 +1,233 @@
+:root {
+--kumba: #1f3a6f;
+--sohna: #f59e0b;
+--babucarr: #fdf8ee;
+--text: #222222;
+--card: #ffffff;
+}
+
+body {
+background: var(--babucarr);
+font-family: "segoe ui", roboto, Arial, sans-serifs;
+color: var(--kumba);
+line-height: 1.5;
+}
+
+header {
+  background: linear-gradient(135deg, #1f3a6f, #2f5d9b);
+  color: white;
+  padding: 40px 20px;
+}
+
+/* ==========================================
+   NEW CSS: shine, glitter, buttons, cards
+   ========================================== */
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0; padding: 0 20px 0; }
+
+/* ---- Glittering header ---- */
+header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  margin: 0 -20px;
+}
+header h1 {
+  margin: 0;
+  font-size: 2.8rem;
+  color: white;
+  text-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+}
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, #fff 1.5px, transparent 2px),
+    radial-gradient(circle, #f59e0b 1.5px, transparent 2px),
+    radial-gradient(circle, #fff 1px, transparent 1.5px);
+  background-size: 90px 90px, 130px 130px, 60px 60px;
+  background-position: 0 0, 40px 60px, 20px 30px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to   { opacity: 1; }
+}
+
+hr {
+  border: none;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+  margin: 0 -20px;
+}
+
+/* ---- Navigation ---- */
+nav { overflow-x: auto; }
+nav table { margin: 0 auto; }
+nav td { padding: 6px 14px; text-align: center; white-space: nowrap; }
+nav a { text-decoration: none; color: var(--kumba); }
+nav h3 {
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+nav a:hover h3 {
+  background: var(--sohna);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5);
+  transform: translateY(-3px);
+}
+
+/* ---- Main headings ---- */
+h2 {
+  color: var(--kumba);
+  border-bottom: 3px solid var(--sohna);
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+/* ---- Shiny moving title ---- */
+.glitter-title {
+  background: linear-gradient(90deg, #1f3a6f, #f59e0b, #fff2c4, #f59e0b, #1f3a6f);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+@keyframes shine {
+  from { background-position: 0% 0; }
+  to   { background-position: 300% 0; }
+}
+
+/* ---- Picture ---- */
+img {
+  max-width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(31, 58, 111, 0.3);
+}
+
+/* ---- Buttons with shine sweep ---- */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin: 30px 0;
+}
+.btn, button.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: var(--kumba);
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: inherit;
+  text-decoration: none;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
+  transform: skewX(-20deg);
+}
+.btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.65);
+}
+.btn:hover::after {
+  left: 130%;
+  transition: 0.7s;
+}
+.btn-outline {
+  background: var(--kumba);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(31, 58, 111, 0.4);
+}
+.btn-outline:hover {
+  box-shadow: 0 12px 28px rgba(31, 58, 111, 0.6);
+}
+.btn-small { padding: 8px 22px; font-size: 0.9rem; }
+
+/* ---- Sections and cards ---- */
+.section {
+  max-width: 1000px;
+  margin: 50px auto;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px;
+  border-top: 4px solid var(--sohna);
+  box-shadow: 0 10px 25px rgba(31, 58, 111, 0.15);
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(31, 58, 111, 0.28), 0 0 18px rgba(245, 158, 11, 0.35);
+}
+.card h3 { margin-top: 0; }
+
+/* ---- Contact form ---- */
+.contact-card { max-width: 600px; margin: 20px auto 0; }
+.contact-card label { display: block; font-weight: 600; margin: 14px 0 6px; }
+.contact-card input,
+.contact-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid #dbe3ee;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--kumba);
+  transition: 0.3s;
+}
+.contact-card input:focus,
+.contact-card textarea:focus {
+  outline: none;
+  border-color: var(--sohna);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+.contact-card .btn { margin-top: 20px; }
+
+/* ---- Students list ---- */
+ol li { padding: 4px 0; }
+ol li::marker { color: var(--sohna); font-weight: 700; }
+
+/* ---- Footer ---- */
+footer {
+  background: linear-gradient(135deg, #1f3a6f, #2f5d9b);
+  color: white;
+  text-align: center;
+  margin: 50px -20px 0;
+  padding: 10px 20px;
+  border-top: 4px solid var(--sohna);
+}
+
+/* ---- Respect people who dislike animation ---- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

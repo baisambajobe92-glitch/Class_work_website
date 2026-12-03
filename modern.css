@@ -1,0 +1,52 @@
+:root {
+--kumba: #14213d;
+--card: #ffffff;
+--babucarr: #f4f7fb;
+--brand: #0b3a6f;
+--accent: #1b8a3a;
+--alert: #c8102e;
+--line: #d5dde8;
+}
+
+* { box-existing: border-box }
+
+body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+  font-family: "Segoe ui", Roboto, arial, sans-serif;
+}
+
+h1 {
+padding: 16px 20px;
+border-radius: 12px;
+}
+h2, h3 { color: var(--card); }
+a { color: var(--card); }
+
+img { max-width: 100%; }
+body > img {
+height: 320px;
+object-fit: cover;
+}
+
+footer {
+text-align: center;
+padding: 24px 0;
+border-top: 1px solid var(--line);
+}
+
+nav {
+position: sticky;
+top: 0;
+z-index: 10;
+background: var(--brand);
+border-bottom: 4px solid var(--accent);
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 8px;
+padding: 6px 10px;
+}

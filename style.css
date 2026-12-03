@@ -1,0 +1,26 @@
+:root {
+--kumba: #1f3a6f;
+--sohna: #f59e0b;
+--babucarr: #fdf8ee;
+--text: #222222;
+--card: #ffffff;
+}
+
+h1 {
+background: var(--kumba);
+color: var(--card)
+}
+
+body {
+background: var(--babucarr);
+font-family: "segoe ui", roboto, Arial, sans-serifs;
+color: var(--kumba);
+line-height: 1.5;
+}
+
+img {
+max-width: "100%";
+border-radius: 25px;
+box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5) 
+} 
+                                                                            
